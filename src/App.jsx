@@ -1,49 +1,43 @@
+import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Skills from "./sections/Skills";
-import DSA from "./sections/Problem_solving";
 import Projects from "./sections/Projects";
+import AdditionalWork from "./sections/AdditionalWork";
 import Contact from "./sections/Contact";
 
 function App() {
   return (
-    <main className="w-full overflow-x-hidden">
-      {/* Hero stays standalone */}
+    <main className="min-h-screen w-full overflow-x-hidden">
+      <Navbar />
       <Hero />
 
-      {/* Main Sections */}
-      <div className="flex flex-col gap-12">
-        <Section>
+      <div className="relative">
+        <section id="about" className="section">
           <About />
-        </Section>
+        </section>
 
-        <Section>
+        <section id="skills" className="section">
           <Skills />
-        </Section>
+        </section>
 
-        <Section>
-          <DSA />
-        </Section>
-
-        <Section id="projects">
+        <section id="projects" className="section">
           <Projects />
-        </Section>
+        </section>
 
-        <Section>
+        <section id="additional-work" className="section">
+          <AdditionalWork />
+        </section>
+
+        <section id="contact" className="section">
           <Contact />
-        </Section>
+        </section>
       </div>
-    </main>
-  );
-}
 
-function Section({ id, children }) {
-  return (
-    <section id={id} className="section relative">
-      {/* subtle divider for visual rhythm */}
-      <div className="absolute inset-x-0 -top-12 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
-      {children}
-    </section>
+      <footer className="border-t border-white/10 py-7 text-center text-sm text-gray-500">
+        © {new Date().getFullYear()} Nitesh. Built with React.
+      </footer>
+    </main>
   );
 }
 

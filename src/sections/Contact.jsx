@@ -1,126 +1,169 @@
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, MapPin, GraduationCap } from "lucide-react";
+import { Mail, MapPin, GraduationCap, ArrowUpRight } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
+const emailLink =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=niteshkkanojia@gmail.com";
 
-const Contact = () => {
+export default function Contact() {
   return (
-    <section className="section">
-      {/* Header */}
+    <div>
+      {/* Section Heading */}
       <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="mb-20 max-w-3xl"
+        className="max-w-3xl mb-14"
       >
-        <h2 className="flex items-center gap-4 text-3xl md:text-4xl font-bold">
-          Get In Touch
-          <span className="h-px flex-1 bg-white/10" />
+        <p className="section-label mb-4">Get in touch</p>
+
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+          Let's Connect<span className="text-gradient">.</span>
         </h2>
 
-        <p className="mt-6 text-gray-400 text-lg leading-relaxed">
-          I am currently open to{" "}
-          <span className="text-white font-medium">
-            SDE internship opportunities
-          </span>
-          . I enjoy working on problems that require strong fundamentals, clean
-          design, and thoughtful engineering. If my profile aligns with your
-          team, I would be glad to connect.
+        <p className="mt-5 text-gray-400 text-lg leading-relaxed">
+          Interested in engineering, technology or collaborating on interesting
+          projects? Feel free to reach out. I would be happy to connect and
+          exchange ideas.
         </p>
       </motion.div>
 
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-        {/* LEFT — Narrative + CTA */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="lg:col-span-7 space-y-10"
-        >
-          {/* CTA */}
-          <div>
-            <a
-              href="mailto:niteshkkanojia@gmail.com"
-              className="inline-flex items-center gap-3 rounded-xl border border-accent/40 px-10 py-5
-                         text-accent font-semibold hover:bg-accent hover:text-black
-                         transition-all duration-300"
-            >
-              <Mail size={22} />
-              niteshkkanojia@gmail.com
-            </a>
-          </div>
+      <div className="grid lg:grid-cols-12 gap-8">
+        {/* Contact Information */}
+        <div className="lg:col-span-7 rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
+          <h3 className="text-2xl text-white font-semibold">
+            Have something in mind?
+          </h3>
 
-          {/* Context Info */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            <div className="flex items-start gap-4">
-              <GraduationCap className="text-accent" size={22} />
+          <p className="text-gray-400 mt-3 mb-8 leading-relaxed">
+            Whether it's an engineering opportunity, a technical discussion or a
+            potential collaboration, my inbox is open.
+          </p>
+
+          {/* Gmail Contact Button */}
+          <a
+            href={emailLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 bg-sky-400 text-slate-950 font-semibold px-6 py-4 rounded-lg hover:bg-sky-300 transition"
+          >
+            <Mail size={19} />
+            Get in Touch
+            <ArrowUpRight size={17} />
+          </a>
+
+          {/* Education & Location */}
+          <div className="mt-10 pt-8 border-t border-white/10 grid sm:grid-cols-2 gap-7">
+            <div className="flex gap-3">
+              <GraduationCap className="text-sky-400 shrink-0" size={22} />
               <div>
-                <p className="font-medium text-white">Education</p>
-                <p className="text-gray-400 text-sm">
-                  B.Tech in Electrical Engineering <br />
-                  IIT Jodhpur
+                <p className="text-white text-sm font-medium">Education</p>
+                <p className="text-gray-500 text-sm mt-1">
+                  B.Tech Electrical Engineering
+                  <br />
+                  IIT Jodhpur · 2023–2027
                 </p>
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
-              <MapPin className="text-accent" size={22} />
+            <div className="flex gap-3">
+              <MapPin className="text-sky-400 shrink-0" size={22} />
               <div>
-                <p className="font-medium text-white">Location</p>
-                <p className="text-gray-400 text-sm">India · Open to Remote</p>
+                <p className="text-white text-sm font-medium">Location</p>
+                <p className="text-gray-500 text-sm mt-1">India</p>
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* RIGHT — Social Proof */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="lg:col-span-5"
-        >
-          <div className="rounded-2xl border border-white/10 bg-card p-8 space-y-6">
-            <p className="text-sm text-gray-400">Find me on</p>
+        {/* Social Links */}
+        <div className="lg:col-span-5 rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
+          <p className="section-label mb-6">Find me online</p>
 
-            <div className="flex gap-6">
-              <a
-                href="https://github.com/Nitesh0409"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors"
-              >
-                <Github size={26} />
-                <span className="font-medium">GitHub</span>
-              </a>
+          <div className="space-y-4">
+            {/* GitHub */}
+            <a
+              href="https://github.com/Nitesh0409"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between p-4 rounded-xl border border-white/10 hover:border-sky-400/40 transition group"
+            >
+              <div className="flex items-center gap-4">
+                <FaGithub
+                  size={22}
+                  className="text-gray-400 group-hover:text-sky-400 transition"
+                />
 
-              <a
-                href="https://www.linkedin.com/in/nitesh-kkanojia0409"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors"
-              >
-                <Linkedin size={26} />
-                <span className="font-medium">LinkedIn</span>
-              </a>
-            </div>
+                <div>
+                  <p className="text-white font-medium">GitHub</p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    Projects & source code
+                  </p>
+                </div>
+              </div>
 
-            <p className="text-sm text-gray-500 leading-relaxed">
-              I actively share projects and problem-solving work on GitHub. My
-              focus is on clarity, consistency, and continuous improvement.
-            </p>
+              <ArrowUpRight
+                size={18}
+                className="text-gray-500 group-hover:text-sky-400 transition"
+              />
+            </a>
+
+            {/* LinkedIn */}
+            <a
+              href="https://www.linkedin.com/in/nitesh-kkanojia0409"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between p-4 rounded-xl border border-white/10 hover:border-sky-400/40 transition group"
+            >
+              <div className="flex items-center gap-4">
+                <FaLinkedin
+                  size={22}
+                  className="text-gray-400 group-hover:text-sky-400 transition"
+                />
+
+                <div>
+                  <p className="text-white font-medium">LinkedIn</p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    Professional profile
+                  </p>
+                </div>
+              </div>
+
+              <ArrowUpRight
+                size={18}
+                className="text-gray-500 group-hover:text-sky-400 transition"
+              />
+            </a>
+
+            {/* Email */}
+            <a
+              href={emailLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between p-4 rounded-xl border border-white/10 hover:border-sky-400/40 transition group"
+            >
+              <div className="flex items-center gap-4">
+                <Mail
+                  size={22}
+                  className="text-gray-400 group-hover:text-sky-400 transition"
+                />
+
+                <div>
+                  <p className="text-white font-medium">Email</p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    niteshkkanojia@gmail.com
+                  </p>
+                </div>
+              </div>
+
+              <ArrowUpRight
+                size={18}
+                className="text-gray-500 group-hover:text-sky-400 transition"
+              />
+            </a>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </section>
+    </div>
   );
-};
-
-export default Contact;
+}

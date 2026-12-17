@@ -1,210 +1,229 @@
 import { motion } from "framer-motion";
-import { Github, ExternalLink, FileText } from "lucide-react";
+import {
+  Zap,
+  Cpu,
+  Radio,
+  Bot,
+  AudioLines,
+  ArrowUpRight,
+  FileText,
+} from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
-const featuredProject = {
-  title: "Lost Item Finder",
-  desc: "A full-stack MERN web application for college campuses that enables users to report lost or found items, upload images, view items on a map, and securely claim ownership. The platform uses JWT-based authentication, role-based access control, and structured REST APIs to ensure secure interactions and accurate item recovery.",
-  highlights: [
-    "JWT authentication & protected routes",
-    "Role-based claim approval system",
-    "Lost & found posts with images",
-    "Multer + Cloudinary file handling",
-    "Map-based item locations (Leaflet)",
-    "User dashboard & activity tracking",
-    "REST APIs with MongoDB schemas",
-  ],
-  tags: [
-    "React",
-    "Node.js",
-    "Express",
-    "MongoDB",
-    "JWT",
-    "Cloudinary",
-    "Leaflet",
-  ],
-  github: "https://github.com/Nitesh0409/Lost_Item_Finder",
-  live: null, // will add live website later
-};
-
-
-const otherProjects = [
+const projects = [
   {
-    title: "Handwritten Digit Recognition",
-    desc: "Course project where I led a team of 6 to implement and compare multiple machine learning algorithms for handwritten digit recognition, focusing on planning, task distribution, and model evaluation.",
-    tags: ["Python", "Machine Learning", "Scikit-learn"],
-    github: "https://github.com/Nitesh0409/PRML-Apr2025",
-    live: "https://handwritten-digit-recognition-vjhi.vercel.app/",
-    page: "https://nitesh0409.github.io/prml_project_page/",
+    number: "01",
+    title: "Virtual Replication of CTS in Transformer Differential Protection",
+    domain: "Power System Protection",
+    type: "B.Tech. Project",
+    icon: Zap,
+    description:
+      "Exploring the virtual replication of Current Transformer Supervision (CTS) logic in a MiCOM transformer differential protection relay using MATLAB/Simulink and Differentiable Logic Networks (DiffLogic). The work investigates how learning-based logical models can reproduce conventional protection system behavior.",
+    technologies: ["MATLAB", "Simulink", "DiffLogic", "Transformer Protection"],
+    github: "https://github.com/Nitesh0409/DiffLogic-Based-CTS-Replication",
+    report:
+      "https://drive.google.com/file/d/15kf0cA0h3kGUTOiUKfUMGxGz4r2GHqoX/view?usp=sharing",
   },
   {
-    title: "Finger Counter",
-    desc: "A small computer vision project built to learn OpenCV and MediaPipe by counting fingers from real-time webcam input.",
-    tags: ["Python", "OpenCV", "MediaPipe"],
-    github: "https://github.com/Nitesh0409/finger_counter",
+    number: "02",
+    title: "Quadcopter Attitude Control & Autonomous Hovering",
+    domain: "Control Systems & Reinforcement Learning",
+    type: "Design Credit Project",
+    icon: Cpu,
+    description:
+      "Investigating quadcopter stabilization and autonomous hovering using Proximal Policy Optimization (PPO). The project benchmarks a model-free reinforcement learning controller against conventional PID control in physics-based simulations, evaluating vertical and full 3D spatial stabilization.",
+    technologies: [
+      "Python",
+      "PPO",
+      "Deep Reinforcement Learning",
+      "PID",
+      "PyBullet",
+    ],
+    github: "",
+    report:
+      "https://drive.google.com/file/d/1Hu7jsDzhQHhaD9HAJ-JF5n_V64hvo5YB/view?usp=sharing",
+  },
+  {
+    number: "03",
+    title: "End-to-End Digital Communication System",
+    domain: "Communication Engineering",
+    type: "Course Project",
+    icon: Radio,
+    description:
+      "Designing a digital communication system for multimedia transmission over noisy channels. BPSK is implemented using LabVIEW and SDR hardware, while QPSK and QAM are evaluated through MATLAB simulations using BER analysis and pulse shaping techniques.",
+    technologies: [
+      "MATLAB",
+      "LabVIEW",
+      "SDR",
+      "BPSK",
+      "QPSK",
+      "QAM",
+      "BER Analysis",
+    ],
+    github:
+      "https://github.com/Nitesh0409/digital-communication-system_project",
+    report:
+      "https://drive.google.com/file/d/1ni6txZJw8_lNXH5ie0xcJHF32mUnJZZL/view?usp=sharing",
+  },
+  {
+    number: "04",
+    title: "Vision-Enabled Autonomous Cleaning Robot",
+    domain: "Robotics & Autonomous Systems",
+    type: "Course Project",
+    icon: Bot,
+    description:
+      "Developing a simulation-based autonomous cleaning robot for indoor environments. A hybrid navigation framework combines A* global path planning, DWA local motion control, and dual-LiDAR perception for obstacle avoidance, with an RGB camera providing a foundation for future vision-based intelligence.",
+    technologies: ["ROS 2", "Gazebo", "Python", "A*", "DWA", "LiDAR"],
+    github: "https://github.com/Nitesh0409/autonomous_cleaning_robot",
+    report:
+      "https://drive.google.com/file/d/1Ig7BR7vufAFJtzVVVHCz19sOJtuqOW_6/view?usp=sharing",
+  },
+  {
+    number: "05",
+    title: "Embedded Keyword Spotting for Voice Command Recognition",
+    domain: "Embedded AI & Machine Learning",
+    type: "Course Project",
+    icon: AudioLines,
+    description:
+      "Building a lightweight, board-deployable voice command recognition system that identifies on, off, unknown, and silence. The pipeline uses PyTorch for model training and ONNX for embedded inference, with emphasis on reliable microphone input and consistent audio feature extraction.",
+    technologies: [
+      "Python",
+      "PyTorch",
+      "torchaudio",
+      "ONNX",
+      "Keyword Spotting",
+      "Embedded AI",
+    ],
+    github: "https://github.com/Nitesh0409/voice-command-identification",
+    report:
+      "https://drive.google.com/file/d/12dXN7cc9OSgFy0sO_56tXbFPyU7IgaIu/view?usp=sharing",
   },
 ];
 
-
-const Projects = () => {
+export default function Projects() {
   return (
-    <section className="section">
-      {/* Header */}
+    <div>
+      {/* Section Heading */}
       <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="mb-16 max-w-2xl"
+        className="max-w-3xl mb-14"
       >
-        <h2 className="flex items-center gap-4 text-3xl md:text-4xl font-bold">
-          Projects
-          <span className="h-px flex-1 bg-white/10" />
+        <p className="section-label mb-4">Engineering & Research</p>
+
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+          Selected
+          <span className="text-gradient"> Projects.</span>
         </h2>
-        <p className="mt-4 text-gray-400">
-          A focused set of projects highlighting backend development,
-          problem-solving, and applied coursework.
+
+        <p className="mt-5 text-gray-400 leading-relaxed">
+          A collection of academic and technical projects exploring power system
+          protection, intelligent control, digital communication, robotics, and
+          embedded machine learning. Each project reflects an interest in
+          applying engineering concepts to practical challenges.
         </p>
       </motion.div>
 
-      {/* Featured Project */}
-      <motion.article
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="mb-16 rounded-2xl border border-white/10 bg-card p-8"
-      >
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-2xl font-semibold text-white">
-            {featuredProject.title}
-          </h3>
+      {/* Project Grid */}
+      <div className="grid md:grid-cols-2 gap-6">
+        {projects.map((project, index) => {
+          const Icon = project.icon;
 
-          <div className="flex gap-4 text-gray-400">
-            <a
-              href={featuredProject.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+          return (
+            <motion.article
+              key={project.number}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{
+                delay: (index % 2) * 0.1,
+                duration: 0.5,
+              }}
+              className="project-card p-6 sm:p-7 flex flex-col h-full"
             >
-              <Github size={20} />
-            </a>
+              {/* Project Header */}
+              <div className="flex justify-between items-start mb-7">
+                <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-sky-400/10 text-sky-400">
+                  <Icon size={25} />
+                </div>
 
-            {featuredProject.live && (
-              <a
-                href={featuredProject.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                <ExternalLink size={20} />
-              </a>
-            )}
-          </div>
-        </div>
-
-        <p className="text-gray-400 max-w-3xl leading-relaxed mb-6">
-          {featuredProject.desc}
-        </p>
-
-        <ul className="grid sm:grid-cols-2 gap-3 mb-6 text-gray-400">
-          {featuredProject.highlights.map((point) => (
-            <li key={point} className="flex items-start gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent mt-2" />
-              {point}
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex flex-wrap gap-2">
-          {featuredProject.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs uppercase tracking-wide text-gray-500 border border-white/10 px-3 py-1 rounded"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </motion.article>
-
-      {/* Other Projects */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {otherProjects.map((project, i) => (
-          <motion.article
-            key={i}
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="rounded-2xl border border-white/10 bg-card p-6 hover:border-accent/40 transition-all"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <h4 className="text-lg font-semibold text-white">
-                {project.title}
-              </h4>
-              <div className="flex gap-3 text-gray-400">
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Source Code"
-                    className="hover:text-white transition-colors"
-                  >
-                    <Github size={18} />
-                  </a>
-                )}
-
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Live Demo"
-                    className="hover:text-white transition-colors"
-                  >
-                    <ExternalLink size={18} />
-                  </a>
-                )}
-
-                {project.page && (
-                  <a
-                    href={project.page}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Project Page"
-                    className="hover:text-white transition-colors"
-                  >
-                    <FileText size={18} />
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <p className="text-sm text-gray-400 leading-relaxed mb-4">
-              {project.desc}
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[11px] uppercase tracking-wide text-gray-500 border border-white/10 px-2 py-1 rounded"
-                >
-                  {tag}
+                <span className="font-mono text-xs text-gray-600">
+                  PROJECT / {project.number}
                 </span>
-              ))}
-            </div>
-          </motion.article>
-        ))}
-      </div>
-    </section>
-  );
-};
+              </div>
 
-export default Projects;
+              {/* Domain */}
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <p className="section-label text-[10px]">{project.domain}</p>
+
+                <span className="text-[10px] text-gray-400 border border-white/10 bg-white/[0.03] rounded-full px-2.5 py-1">
+                  {project.type}
+                </span>
+              </div>
+
+              {/* Title */}
+              <h3 className="text-xl sm:text-2xl font-semibold text-white leading-snug">
+                {project.title}
+              </h3>
+
+              {/* Overview */}
+              <p className="text-sm text-gray-400 leading-relaxed mt-4">
+                {project.description}
+              </p>
+
+              {/* Technologies */}
+              <div className="mt-7">
+                <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">
+                  Technologies & Tools
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs text-gray-300 bg-white/[0.04] border border-white/10 rounded-md px-2.5 py-1.5"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Links */}
+              {(project.github || project.report) && (
+                <div className="mt-auto pt-7 mt-7 flex flex-wrap items-center gap-5 border-t border-white/10">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-sky-400 transition"
+                    >
+                      <FaGithub size={17} />
+                      Source Code
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+
+                  {project.report && (
+                    <a
+                      href={project.report}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-sky-400 transition"
+                    >
+                      <FileText size={17} />
+                      Project Report
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                </div>
+              )}
+            </motion.article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

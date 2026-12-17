@@ -1,105 +1,111 @@
 import { motion } from "framer-motion";
+import { GraduationCap, Lightbulb, Target, Compass } from "lucide-react";
 
-const paragraphVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
-
-const highlights = [
-  "problem-solving",
-  "clean and readable code",
-  "backend systems",
-  "fundamentals",
+const cards = [
+  {
+    icon: GraduationCap,
+    title: "Education",
+    description: "B.Tech in Electrical Engineering",
+    detail: "IIT Jodhpur · 2023–2027",
+  },
+  {
+    icon: Lightbulb,
+    title: "Technical Interests",
+    description: "Electrical Systems & Electronics",
+    detail: "Power, protection and control",
+  },
+  {
+    icon: Target,
+    title: "Learning Approach",
+    description: "Learn through implementation",
+    detail: "Simulation, experimentation and projects",
+  },
+  {
+    icon: Compass,
+    title: "Exploration",
+    description: "Interdisciplinary Engineering",
+    detail: "Embedded systems, robotics and software",
+  },
 ];
 
-const About = () => {
-  const paragraphs = [
-    "I enjoy working on problems that require structured thinking and patience. Whether it’s designing a backend flow or breaking down an algorithm, I prefer approaching tasks step by step rather than jumping to quick solutions.",
-
-    "When building projects, I focus on writing clean and readable code that is easy to maintain. I like understanding why a solution works, not just making it work. This mindset has helped me improve my problem-solving ability and code quality over time.",
-
-    "I actively work on strengthening my fundamentals and apply them through backend systems and small experiments. I believe steady effort and consistency matter more than short bursts of productivity, and I try to reflect that in how I learn and build.",
-  ];
-
+export default function About() {
   return (
-    <section className="py-20 px-6 max-w-6xl mx-auto">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
-        {/* Left Side: Image */}
+    <div>
+      <motion.div
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="max-w-3xl mb-12"
+      >
+        <p className="section-label mb-4">A little about me</p>
+
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+          An Engineer by Education,
+          <span className="block text-gradient">A Curious Mind by Nature.</span>
+        </h2>
+      </motion.div>
+
+      <div className="grid lg:grid-cols-12 gap-10 items-center">
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -25 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative group flex justify-center md:justify-start"
+          className="lg:col-span-7 space-y-6 text-gray-400 leading-relaxed text-base sm:text-lg"
         >
-          <div className="aspect-4/5 max-w-95 relative rounded-2xl overflow-hidden border border-gray-800 shadow-black/30 shadow-lg transition-transform duration-500 group-hover:scale-105">
-            <img
-              src="/profile.png"
-              alt="Nitesh"
-              className="w-full h-full object-cover transition-all duration-700"
-            />
+          <p>
+            I am Nitesh, a final-year Electrical Engineering undergraduate at
+            the Indian Institute of Technology Jodhpur, graduating in 2027.
+          </p>
 
-            <div className="absolute inset-0 rounded-2xl border border-accent/30 opacity-0 group-hover:opacity-100 shadow-[0_0_30px_rgba(255,255,255,0.08)] transition-all duration-700 pointer-events-none" />
-          </div>
+          <p>
+            My primary interests lie in core electrical engineering,
+            particularly electrical systems, power system protection and
+            control. I enjoy understanding how engineering systems work,
+            analysing their behaviour and exploring ways to improve their
+            performance.
+          </p>
+
+          <p>
+            Alongside my core discipline, I have explored electronics, digital
+            communication, embedded systems and robotics through academic and
+            independent projects. These experiences have allowed me to work with
+            simulation environments, programming tools and interdisciplinary
+            technologies.
+          </p>
+
+          <p>
+            I believe in learning by building. Whether it is modelling a
+            protection system, developing a control strategy or implementing an
+            autonomous robot, I enjoy turning theoretical concepts into working
+            engineering solutions.
+          </p>
         </motion.div>
 
-        {/* Right Side: Story */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-4">
-            About
-            <div className="h-px bg-gray-800 grow" />
-          </h2>
+        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {cards.map((card, index) => {
+            const Icon = card.icon;
 
-          <motion.div
-            className="space-y-6 text-gray-400 text-lg leading-relaxed"
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
-            {paragraphs.map((p, i) => (
-              <motion.p
-                key={i}
-                variants={paragraphVariants}
-                transition={{ delay: i * 0.2 }}
-                dangerouslySetInnerHTML={{
-                  __html: highlights.reduce((text, word) => {
-                    const regex = new RegExp(`(${word})`, "gi");
-                    return text.replace(
-                      regex,
-                      `<span class="text-white font-medium">$1</span>`
-                    );
-                  }, p),
-                }}
-              />
-            ))}
-          </motion.div>
-
-          {/* Quick Traits */}
-          <div className="mt-10 flex flex-wrap gap-3">
-            {[
-              "Consistent learner",
-              "Detail-oriented",
-              "Backend-focused",
-              "Problem solver",
-            ].map((tag) => (
-              <motion.span
-                key={tag}
-                whileHover={{ scale: 1.05 }}
-                className="px-4 py-1.5 rounded-md bg-accent/10 border border-accent/30 text-accent text-sm cursor-default transition-all shadow-sm"
+            return (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="rounded-xl border border-white/10 bg-card p-5 hover:border-sky-400/30 transition"
               >
-                {tag}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+                <Icon className="text-sky-400 mb-5" size={24} />
 
-export default About;
+                <h3 className="text-white font-semibold">{card.title}</h3>
+
+                <p className="text-sm text-gray-300 mt-2">{card.description}</p>
+
+                <p className="text-xs text-gray-500 mt-2">{card.detail}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
