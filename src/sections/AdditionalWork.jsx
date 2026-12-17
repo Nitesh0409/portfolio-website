@@ -1,112 +1,111 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Lightbulb, Target, Compass } from "lucide-react";
+import { Github, ExternalLink, Code2 } from "lucide-react";
 
-const cards = [
+const work = [
   {
-    icon: GraduationCap,
-    title: "Education",
-    description: "B.Tech in Electrical Engineering",
-    detail: "IIT Jodhpur · 2023–2027",
+    title: "Lost Item Finder",
+    description:
+      "A full-stack web application for reporting and recovering lost and found items, with authentication, image uploads and location-based functionality.",
+    technologies: ["React", "Node.js", "Express", "MongoDB"],
+    github: "https://github.com/Nitesh0409/Lost_Item_Finder",
+    demo: null,
   },
   {
-    icon: Lightbulb,
-    title: "Technical Interests",
-    description: "Electrical Systems & Electronics",
-    detail: "Power, protection and control",
+    title: "Handwritten Digit Recognition",
+    description:
+      "A machine learning course project comparing multiple classification algorithms for handwritten digit recognition.",
+    technologies: ["Python", "Scikit-learn", "Machine Learning"],
+    github: "https://github.com/Nitesh0409/PRML-Apr2025",
+    demo: "https://handwritten-digit-recognition-vjhi.vercel.app/",
   },
   {
-    icon: Target,
-    title: "Learning Approach",
-    description: "Learn through implementation",
-    detail: "Simulation, experimentation and projects",
-  },
-  {
-    icon: Compass,
-    title: "Exploration",
-    description: "Interdisciplinary Engineering",
-    detail: "Embedded systems, robotics and software",
+    title: "Finger Counter",
+    description:
+      "A computer vision application that detects and counts fingers from real-time webcam input.",
+    technologies: ["Python", "OpenCV", "MediaPipe"],
+    github: "https://github.com/Nitesh0409/finger_counter",
+    demo: null,
   },
 ];
 
-export default function About() {
+export default function AdditionalWork() {
   return (
     <div>
       <motion.div
-        initial={{ opacity: 0, y: 25 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="max-w-3xl mb-12"
+        className="max-w-3xl mb-10"
       >
-        <p className="section-label mb-4">A little about me</p>
+        <p className="section-label mb-4">Beyond my core discipline</p>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-          An Engineer by Education,
-          <span className="block text-gradient">A Curious Mind by Nature.</span>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white">
+          Additional <span className="text-gradient">Work.</span>
         </h2>
+
+        <p className="mt-4 text-gray-400 leading-relaxed">
+          I also explore programming, software development and machine learning
+          through independent and academic projects.
+        </p>
       </motion.div>
 
-      <div className="grid lg:grid-cols-12 gap-10 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -25 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="lg:col-span-7 space-y-6 text-gray-400 leading-relaxed text-base sm:text-lg"
-        >
-          <p>
-            I am Nitesh, a final-year Electrical Engineering undergraduate at
-            the Indian Institute of Technology Jodhpur, graduating in 2027.
-          </p>
+      <div className="grid md:grid-cols-3 gap-5">
+        {work.map((project, index) => (
+          <motion.article
+            key={project.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1 }}
+            className="project-card p-6 flex flex-col"
+          >
+            <Code2 size={24} className="text-sky-400 mb-5" />
 
-          <p>
-            My primary interests lie in core electrical engineering,
-            particularly electrical systems, power system protection and
-            control. I enjoy understanding how engineering systems work,
-            analysing their behaviour and exploring ways to improve their
-            performance.
-          </p>
+            <h3 className="text-lg font-semibold text-white">
+              {project.title}
+            </h3>
 
-          <p>
-            Alongside my core discipline, I have explored electronics, digital
-            communication, embedded systems and robotics through academic and
-            independent projects. These experiences have allowed me to work with
-            simulation environments, programming tools and interdisciplinary
-            technologies.
-          </p>
+            <p className="text-sm text-gray-400 leading-relaxed mt-3">
+              {project.description}
+            </p>
 
-          <p>
-            I believe in learning by building. Whether it is modelling a
-            protection system, developing a control strategy or implementing an
-            autonomous robot, I enjoy turning theoretical concepts into working
-            engineering solutions.
-          </p>
-        </motion.div>
+            <div className="flex flex-wrap gap-2 mt-5">
+              {project.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="text-xs text-gray-400 border border-white/10 rounded-md px-2 py-1"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
 
-        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {cards.map((card, index) => {
-            const Icon = card.icon;
-
-            return (
-              <motion.div
-                key={card.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="rounded-xl border border-white/10 bg-card p-5 hover:border-sky-400/30 transition"
+            <div className="flex gap-5 mt-auto pt-6">
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-gray-300 hover:text-sky-400 flex items-center gap-2"
               >
-                <Icon className="text-sky-400 mb-5" size={24} />
+                <Github size={16} />
+                GitHub
+              </a>
 
-                <h3 className="text-white font-semibold">{card.title}</h3>
-
-                <p className="text-sm text-gray-300 mt-2">{card.description}</p>
-
-                <p className="text-xs text-gray-500 mt-2">{card.detail}</p>
-              </motion.div>
-            );
-          })}
-        </div>
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-gray-300 hover:text-sky-400 flex items-center gap-2"
+                >
+                  <ExternalLink size={15} />
+                  Demo
+                </a>
+              )}
+            </div>
+          </motion.article>
+        ))}
       </div>
     </div>
   );
 }
-
