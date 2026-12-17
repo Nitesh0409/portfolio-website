@@ -1,50 +1,42 @@
-# My Portfolio Website
 
-Personal portfolio showcasing my skills, projects, and DSA practice.  
-Designed to highlight **backend development, problem-solving, and practical web applications**.
+# Nitesh | Portfolio
 
----
+Personal portfolio showcasing my academic background, technical interests, and engineering projects.
 
-## Website
-
-[View Portfolio](https://nitesh0409-portfolio.netlify.app/)
-
----
+**[View Portfolio](https://nitesh0409-portfolio.netlify.app/)**
 
 ## About
 
-- **Electrical Engineering** student at IIT Jodhpur  
-- Aspiring **SDE intern** with focus on **DSA & backend fundamentals**  
-- Experience building **full-stack web applications** with clean, maintainable code  
+B.Tech. Electrical Engineering student at IIT Jodhpur (2023–2027), interested in power systems, intelligent control, robotics, and embedded machine learning.
 
----
+## Technical Interests
 
-## Tech Stack
+- Power System Protection
+- Control Systems & Reinforcement Learning
+- Digital Communication
+- Robotics & Autonomous Systems
+- Embedded Machine Learning
 
-**Frontend:** React (Vite), Tailwind CSS, Framer Motion  
-**Backend:** Node.js, MongoDB  
-**Languages:** C++, Python, JavaScript  
-**Tools:** Git, GitHub, VS Code  
+## Technologies
 
----
+**Languages:** Python, C++, MATLAB  
+**Engineering:** MATLAB/Simulink, LabVIEW, ROS 2, Gazebo  
+**AI & Control:** PyTorch, PPO, PID, ONNX  
+**Tools:** Git, GitHub, VS Code
 
-## 📂 Featured Projects
+## Featured Projects
 
-1. **Lost Item Finder** – Campus-specific lost-and-found web app (Full-stack)  
-2. **Handwritten Digit Recognition** – ML project with classical algorithms (PRML course)  
-3. **Hand Gesture Recognition** – Real-time computer vision project using OpenCV & MediaPipe  
-4. **DSA Sheet** – Personal DSA practice repository  
-
-> Each project includes **GitHub links** and live demos (if available).
-
----
+- Virtual Replication of CTS in Transformer Differential Protection
+- Quadcopter Attitude Control & Autonomous Hovering
+- End-to-End Digital Communication System
+- Vision-Enabled Autonomous Cleaning Robot
+- Embedded Keyword Spotting for Voice Command Recognition
 
 ## Contact
 
-- Email: [niteshkkanojia@gmail.com](mailto:niteshkkanojia@gmail.com)  
-- GitHub: [https://github.com/Nitesh0409](https://github.com/Nitesh0409)  
-- LinkedIn: [https://www.linkedin.com/in/nitesh-kkanojia0409](https://www.linkedin.com/in/nitesh-kkanojia0409)  
+- **Email:** niteshkkanojia@gmail.com
+- **LinkedIn:** [Nitesh Kanojia](https://www.linkedin.com/in/nitesh-kkanojia0409)
 
 ---
 
-**Built with React, Tailwind CSS, and Framer Motion**
+*Built with React, Vite, Tailwind CSS, and Framer Motion.*
